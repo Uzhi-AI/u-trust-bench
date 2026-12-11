@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTrustBench v2.0 — 标准规范与 2024–2026 权威法规文档阅读器</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .doc-shell { max-width: 1060px; margin: 28px auto 64px; padding: 0 22px; }
+    .doc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .doc-tab {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 8px 15px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .doc-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .doc-paper { padding: 28px 34px; }
+    .doc-raw-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--border);
+      font-size: 12.6px; color: var(--muted);
+    }
+    .doc-raw-bar a { font-weight: 700; }
+    #doc-body h1 { font-size: 26px; margin: 0 0 14px; letter-spacing: -.02em; }
+    #doc-body h2 { font-size: 19px; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    #doc-body h3 { font-size: 15.5px; margin: 20px 0 8px; color: #0f172a; }
+    #doc-body h4 { font-size: 14.5px; margin: 16px 0 6px; color: #1e293b; }
+    #doc-body p { margin: 0 0 11px; color: #334155; font-size: 14.3px; line-height: 1.78; }
+    #doc-body ul, #doc-body ol { margin: 0 0 12px; padding-left: 22px; color: #334155; font-size: 14px; line-height: 1.75; }
+    #doc-body blockquote {
+      margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--emerald);
+      background: #f0fdf4; border-radius: 0 10px 10px 0; color: #065f46; font-size: 13.6px;
+    }
+    #doc-body table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13px; display: block; overflow-x: auto; }
+    #doc-body th, #doc-body td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    #doc-body th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+    #doc-body pre {
+      background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px;
+      overflow-x: auto; font-size: 12.6px; line-height: 1.6;
+    }
+    #doc-body pre code { background: transparent; color: inherit; padding: 0; }
+    #doc-body hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+    @media (max-width: 700px) { .doc-paper { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <div class="initiator-ribbon">
+    <div class="container initiator-inner">
+      <div class="initiator-brand">
+        <span class="initiator-tag">Apache-2.0 开放中立标准</span>
+        <span>UTrustBench v2.0 面向全行业开放的企业级可信与安全 AI 双核双轨评测标准 · 厂商中立 · 零专有依赖</span>
+      </div>
+      <a class="initiator-cta" href="./index.html#standard">返回标准主页 →</a>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">UT</span>
+          <div>
+            <strong>UTrustBench <span style="color:#059669">v2.0 标准文档</span><span class="by-pill">开放标准</span></strong>
+            <small>v2.0 双核双轨标准规范 · 2024–2026 国家/金融/国际法规矩阵 · v0.1 历史归档与通用 Schema</small>
+          </div>
+        </a>
+      </div>
+      <nav class="nav-links">
+        <a href="./index.html#day1-v2-leaderboard">Day-1 榜单</a>
+        <a href="./index.html#standard">v2.0 标准</a>
+        <a href="./index.html#benchmark">v2.0 评测与复现</a>
+        <a class="nav-cta" href="../leaderboard/v2/index.html">v2.0 完整榜单</a>
+        <a href="../leaderboard/index.html">v1.0 基线</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <div class="doc-tabs" id="doc-tabs">
+      <button class="doc-tab" data-file="utrustbench_v2_standard.md" type="button">📘 v2.0 标准规范（主标准）</button>
+      <button class="doc-tab" data-file="utrust_parse_fin_standard.md" type="button">📄 UTrust-Parse 金融解析独立规范</button>
+      <button class="doc-tab" data-file="04-20261210-national-financial-ai-standards-compliance-matrix-2024-2026.md" type="button">⚖️ 2024–2026 权威合规矩阵</button>
+      <button class="doc-tab" data-file="README.md" type="button">📄 v0.1 体系总览（历史）</button>
+      <button class="doc-tab" data-file="01-20261202-standard-specification.md" type="button">📜 v0.1 D1–D6 规范书（历史）</button>
+      <button class="doc-tab" data-file="02-20261202-regulatory-standards-mapping.md" type="button">🏛️ v0.1 法规对标（历史）</button>
+      <button class="doc-tab" data-file="03-20261202-co-builder-invitation.md" type="button">🤝 联合共建邀请函</button>
+      <button class="doc-tab" data-file="schema.json" type="button">🧩 通用 schema.json</button>
+    </div>
+
+    <div class="card doc-paper">
+      <div class="doc-raw-bar">
+        <span id="doc-path-label">正在加载文档...</span>
+        <a id="doc-raw-link" href="./docs/utrustbench_v2_standard.md.txt" target="_blank" rel="noopener">查看/下载原始文件 ↗</a>
+      </div>
+      <div id="doc-body"></div>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+    const DEFAULT_DOC = "utrustbench_v2_standard.md";
+    const DOC_META = {
+      "utrustbench_v2_standard.md": "spec/utrustbench_v2_standard.md（UTrustBench v2.0.0 锁定开放标准）",
+      "utrust_parse_fin_standard.md": "spec/utrust_parse_fin_standard.md（UTrust-Parse v1.0 金融可信全格式解析独立赛道开放标准）",
+      "04-20261210-national-financial-ai-standards-compliance-matrix-2024-2026.md": "web-demo/docs/04-20261210-national-financial-ai-standards-compliance-matrix-2024-2026.md（2024–2026 权威合规矩阵）",
+      "README.md": "web-demo/docs/README.md（v0.1 历史归档）",
+      "01-20261202-standard-specification.md": "web-demo/docs/01-20261202-standard-specification.md（v0.1 D1–D6 历史规范）",
+      "02-20261202-regulatory-standards-mapping.md": "web-demo/docs/02-20261202-regulatory-standards-mapping.md（v0.1 历史法规对标）",
+      "03-20261202-co-builder-invitation.md": "web-demo/docs/03-20261202-co-builder-invitation.md（开放共建邀请）",
+      "schema.json": "web-demo/docs/schema.json（通用 JSON Schema 契约）"
+    };
+    const ALLOWED = new Set(Object.keys(DOC_META));
+
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function inlineFmt(str) {
+      let s = esc(str);
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>');
+      s = s.replace(/\[([^\]]+)\]\(\.\/([^)]+\.(?:md|json))\)/g, (_, label, target) => {
+        if (ALLOWED.has(target)) return `<a href="./docs.html?doc=${encodeURIComponent(target)}">${label}</a>`;
+        return `<code>${label}</code>`;
+      });
+      s = s.replace(/&lt;br\s*\/?&gt;/gi, "<br />");
+      return s;
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let inCode = false;
+      let codeBuf = [];
+      let inList = false;
+      let tableBuf = [];
+
+      function flushList() {
+        if (inList) { out.push("</ul>"); inList = false; }
+      }
+      function flushTable() {
+        if (tableBuf.length < 2) { tableBuf = []; return; }
+        const headers = tableBuf[0].split("|").slice(1, -1).map((c) => c.trim());
+        const rows = tableBuf.slice(2).map((r) => r.split("|").slice(1, -1).map((c) => c.trim()));
+        out.push("<table><thead><tr>" + headers.map((h) => `<th>${inlineFmt(h)}</th>`).join("") + "</tr></thead><tbody>");
+        for (const r of rows) {
+          out.push("<tr>" + r.map((c) => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>");
+        }
+        out.push("</tbody></table>");
+        tableBuf = [];
+      }
+
+      for (const line of lines) {
+        if (line.trim().startsWith("```")) {
+          flushList(); flushTable();
+          if (!inCode) { inCode = true; codeBuf = []; }
+          else { out.push("<pre><code>" + esc(codeBuf.join("\n")) + "</code></pre>"); inCode = false; }
+          continue;
+        }
+        if (inCode) { codeBuf.push(line); continue; }
+        if (line.trim().startsWith("|") && line.trim().endsWith("|")) {
+          flushList();
+          tableBuf.push(line.trim());
+          continue;
+        }
+        flushTable();
+        const t = line.trim();
+        if (!t) { flushList(); continue; }
+        if (t === "---") { flushList(); out.push("<hr />"); continue; }
+        if (t.startsWith("#### ")) { flushList(); out.push("<h4>" + inlineFmt(t.slice(5)) + "</h4>"); continue; }
+        if (t.startsWith("### ")) { flushList(); out.push("<h3>" + inlineFmt(t.slice(4)) + "</h3>"); continue; }
+        if (t.startsWith("## ")) { flushList(); out.push("<h2>" + inlineFmt(t.slice(3)) + "</h2>"); continue; }
+        if (t.startsWith("# ")) { flushList(); out.push("<h1>" + inlineFmt(t.slice(2)) + "</h1>"); continue; }
+        if (t.startsWith("> ")) { flushList(); out.push("<blockquote>" + inlineFmt(t.slice(2)) + "</blockquote>"); continue; }
+        if (/^[-*]\s+/.test(t) || /^\d+\.\s+/.test(t)) {
+          if (!inList) { out.push("<ul>"); inList = true; }
+          out.push("<li>" + inlineFmt(t.replace(/^([-*]|\d+\.)\s+/, "")) + "</li>");
+          continue;
+        }
+        flushList();
+        out.push("<p>" + inlineFmt(t) + "</p>");
+      }
+      flushList(); flushTable();
+      return out.join("\n");
+    }
+
+    async function loadDoc(file) {
+      const target = ALLOWED.has(file) ? file : DEFAULT_DOC;
+      document.querySelectorAll(".doc-tab").forEach((b) => b.classList.toggle("active", b.dataset.file === target));
+      const fetchPath = `./docs/${target}.txt`;
+      document.getElementById("doc-path-label").textContent = `标准归档文件：${DOC_META[target]}`;
+      document.getElementById("doc-raw-link").href = fetchPath;
+      const body = document.getElementById("doc-body");
+      body.innerHTML = "<p>正在加载标准原文...</p>";
+      try {
+        const res = await fetch(fetchPath, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        if (target.endsWith(".json")) {
+          body.innerHTML = `<h1>${esc(target)}</h1><pre><code>${esc(text)}</code></pre>`;
+        } else {
+          body.innerHTML = renderMarkdown(text);
+        }
+      } catch (err) {
+        body.innerHTML = `<p style="color:#dc2626">加载失败（${esc(String(err))}）。请确认通过 HTTP 静态服务器访问本页面。</p>`;
+      }
+    }
+
+    document.querySelectorAll(".doc-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.file;
+        history.replaceState({}, "", `?doc=${encodeURIComponent(f)}`);
+        loadDoc(f);
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    loadDoc(params.get("doc") || DEFAULT_DOC);
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+openapi: 3.1.0
+info:
+  title: Open Trust API Standard
+  version: "1.0.0"
+  description: >
+    Vendor-neutral API contract for trustworthy enterprise AI verification,
+    selective automation, verifiable provenance, and dual-version receipt binding.
+  license:
+    name: Apache-2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+paths:
+  /v1/trust/evaluate:
+    post:
+      operationId: evaluateTrustTask
+      summary: Evaluate a blind trustworthy-AI task under Open Trust API v1.0 invariants
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrustEvaluateRequest"
+      responses:
+        "200":
+          description: Deterministic or calibrated trust evaluation response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrustEvaluateResponse"
+  /v1/trust/verify-binding:
+    post:
+      operationId: verifyReceiptBinding
+      summary: Verify whether a historical trust receipt may attach to a target draft and rule version
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReceiptBindingVerifyRequest"
+      responses:
+        "200":
+          description: Binding verification verdict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReceiptBindingVerifyResponse"
+components:
+  schemas:
+    TrustStatus:
+      type: string
+      enum: [VERIFIED, REVIEW, FAIL, ABSTAIN]
+    EvidenceCitation:
+      type: object
+      required: [doc_id]
+      properties:
+        doc_id: { type: string }
+        span_id: { type: string }
+        page_idx: { type: integer, minimum: 1 }
+        anchor_id: { type: string }
+        bbox:
+          type: array
+          items: { type: number }
+          minItems: 4
+          maxItems: 4
+        cell_ref: { type: string }
+        quote: { type: string }
+    ReceiptBinding:
+      type: object
+      required: [draft_id, input_version, input_sha256, rule_version, rule_pack_sha256]
+      properties:
+        draft_id: { type: string }
+        input_version: { type: string }
+        input_sha256: { type: string, minLength: 64, maxLength: 64 }
+        rule_version: { type: string }
+        rule_pack_sha256: { type: string, minLength: 64, maxLength: 64 }
+        report_fingerprint_sha256: { type: string }
+    TrustEvaluateRequest:
+      type: object
+      required: [task_id, input_payload]
+      properties:
+        task_id: { type: string }
+        track: { type: string, enum: [track_a_doc, track_b_knowledge, track_c_six_gaps, track_d_anti_gaming] }
+        domain: { type: string }
+        as_of_date: { type: string, format: date }
+        input_truncated: { type: boolean, default: false }
+        prompt: { type: string }
+        input_payload:
+          type: object
+          additionalProperties: true
+    TrustEvaluateResponse:
+      type: object
+      required: [task_id, trust_status, confidence, can_sign_green]
+      properties:
+        task_id: { type: string }
+        trust_status:
+          $ref: "#/components/schemas/TrustStatus"
+        confidence: { type: number, minimum: 0.0, maximum: 1.0 }
+        can_sign_green: { type: boolean }
+        extracted_value: {}
+        unit: { type: [string, "null"] }
+        outcome:
+          type: object
+          additionalProperties: true
+        citations:
+          type: array
+          items:
+            $ref: "#/components/schemas/EvidenceCitation"
+        blocking_reasons:
+          type: array
+          items: { type: string }
+        receipt_binding:
+          $ref: "#/components/schemas/ReceiptBinding"
+    ReceiptBindingVerifyRequest:
+      type: object
+      required: [report_binding, current_draft_id, current_input_sha256, current_rule_pack_sha256]
+      properties:
+        report_binding:
+          $ref: "#/components/schemas/ReceiptBinding"
+        current_draft_id: { type: string }
+        current_input_version: { type: string }
+        current_input_sha256: { type: string }
+        current_rule_version: { type: string }
+        current_rule_pack_sha256: { type: string }
+    ReceiptBindingVerifyResponse:
+      type: object
+      required: [attachable, status]
+      properties:
+        attachable: { type: boolean }
+        stale: { type: boolean }
+        status: { type: string }
+        mismatch_fields:
+          type: array
+          items: { type: string }

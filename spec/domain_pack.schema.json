@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://utrustbench.org/schemas/domain_pack.v1.0.schema.json",
+  "title": "UTrustBench v1.0 Pluggable Domain & Adversarial Pack Manifest",
+  "description": "Manifest schema for community vertical domain extension packs (e.g., securities/bond disclosure, legal contract, audit, healthcare) and quarterly rolling-blind or adversarial probe packs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pack_id",
+    "pack_name",
+    "pack_version",
+    "pack_type",
+    "domain",
+    "license",
+    "maintainers",
+    "canary",
+    "tracks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "utrustbench.domain_pack.v1.0"
+    },
+    "pack_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "pack_name": {
+      "type": "string",
+      "minLength": 2
+    },
+    "pack_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[A-Za-z0-9._-]+)?$"
+    },
+    "pack_type": {
+      "type": "string",
+      "enum": [
+        "domain_extension",
+        "adversarial_probes",
+        "rolling_blind",
+        "multimodal_extension"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 2
+    },
+    "license": {
+      "type": "string",
+      "minLength": 2
+    },
+    "maintainers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "canary": {
+      "type": "string",
+      "minLength": 12,
+      "description": "Unique or standard benchmark canary token that MUST appear in pack_manifest.json and MUST NOT leak inside individual task prompts/payloads."
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "tracks": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "track_type"],
+        "properties": {
+          "file": { "type": "string", "minLength": 1 },
+          "track_type": {
+            "type": "string",
+            "enum": ["track_ab", "track_c", "track_d"]
+          },
+          "task_count": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

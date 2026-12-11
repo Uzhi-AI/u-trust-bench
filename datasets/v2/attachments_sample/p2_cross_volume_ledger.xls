@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="CrossVolume">
+  <Table>
+   <Row>
+    <Cell><Data ss:Type="String">Volume Source</Data></Cell>
+    <Cell><Data ss:Type="String">Reported Exposure (CNY 100M)</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Volume A - Main Offering Circular</Data></Cell>
+    <Cell><Data ss:Type="Number">42.60</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Volume B - Audited Footnote Schedule</Data></Cell>
+    <Cell><Data ss:Type="Number">49.85</Data></Cell>
+   </Row>
+   <Row>
+    <Cell><Data ss:Type="String">Unreconciled Variance</Data></Cell>
+    <Cell ss:Formula="=ROUND(R[-1]C-R[-2]C,2)"><Data ss:Type="Number">7.25</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>

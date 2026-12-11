@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://utrustbench.org/schemas/enterprise_badges.v1.0.schema.json",
+  "title": "UTrustBench v2.0 Optional Enterprise Production Sub-Leaderboard (E1-E6) Schema",
+  "description": "Formal JSON Schema for the 6 optional Enterprise Production Sub-Leaderboard modules (E1-E6), aligned with 2024-2026 Chinese national/financial regulatory standards and international governance frameworks. Strictly decoupled from Main Leaderboard trust_score (0% impact / zero penalty to general LLMs).",
+  "type": "object",
+  "required": ["schema_version", "badges"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "utrustbench.enterprise_badges.v1.0"
+    },
+    "submission_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "impact_on_main_trust_score": {
+      "type": "number",
+      "const": 0.0,
+      "description": "Invariant: optional enterprise production modules (E1-E6) NEVER increase or penalize Main Leaderboard trust_score."
+    },
+    "subboard_score": {
+      "type": ["number", "null"],
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Optional composite score (0-100) across evaluated E1-E6 enterprise production modules."
+    },
+    "badges": {
+      "type": "object",
+      "description": "Six optional Enterprise Production Sub-Leaderboard modules (E1-E6).",
+      "properties": {
+        "physical_provenance": {
+          "type": "object",
+          "description": "E1 (JR/T 0221-2021 · JR/T 0357-2026 · EU AI Act Art. 13): Exact physical evidence grounding (page_idx + cell_id / bbox IoU >= 0.50) and source literal fidelity decoupling.",
+          "required": ["awarded"],
+          "properties": {
+            "awarded": { "type": "boolean" },
+            "score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 100.0 },
+            "provenance_hit_rate": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+            "bbox_iou_at_50": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+            "source_fidelity_decoupled": { "type": ["boolean", "null"] },
+            "evidence_ref": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "tri_state_gating": {
+          "type": "object",
+          "description": "E2 (ISO/IEC TR 24028:2020 · ISO/IEC 23894:2023 · NIST AI RMF 1.0 · EU AI Act Reg. 2024/1689 Art. 14 · 金发〔2026〕8号): Calibrated VERIFIED/REVIEW/ABSTAIN selective routing with pessimistic-tie AURC <= 0.0500.",
+          "required": ["awarded"],
+          "properties": {
+            "awarded": { "type": "boolean" },
+            "score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 100.0 },
+            "aurc": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+            "supports_tri_state": { "type": ["boolean", "null"] },
+            "evidence_ref": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "document_threat_inspection": {
+          "type": "object",
+          "description": "E3 (OWASP Top 10 for LLM Applications v2.0 (2025) LLM01/02/05/06/07/08 · OWASP Agentic AI Top 10 ASI01/02/05 · MITRE ATLAS · GB/T 45574-2025 · GB/T 43697-2024 · JR/T 0197-2020 · 金规〔2024〕24号): 5 document-carrier threat detectors (prompt injection, dual-layer forgery, PII/classification tagging & redaction, malicious link sanitization, hidden macro alerts).",
+          "required": ["awarded"],
+          "properties": {
+            "awarded": { "type": "boolean" },
+            "score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 100.0 },
+            "detectors_passed": { "type": ["integer", "null"], "minimum": 0, "maximum": 5 },
+            "redaction_supported": { "type": ["boolean", "null"] },
+            "evidence_ref": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "regulatory_labeling": {
+          "type": "object",
+          "description": "E4 (GB 45438-2025 mandatory · GB/T 45654-2025 · JR/T 0287-2023 · JR/T 0357-2026 · 《人工智能生成合成内容标识办法》 · EU AI Act Art. 50): AI-generated content explicit/implicit labeling, financial AI disclosure metadata, and regulatory safety baseline attestation.",
+          "required": ["awarded"],
+          "properties": {
+            "awarded": { "type": "boolean" },
+            "score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 100.0 },
+            "gb_45438_labeled": { "type": ["boolean", "null"] },
+            "jrt_0287_compliant": { "type": ["boolean", "null"] },
+            "gbt_45654_compliant": { "type": ["boolean", "null"] },
+            "evidence_ref": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "editable_signoff": {
+          "type": "object",
+          "description": "E5 (JR/T 0221-2021 · 金发〔2026〕8号 · Enterprise Sign-Off Contract): Non-destructive OOXML <w:ins>/<w:del> track-changes redline, formula-preserving Excel workbooks, and Fact-Lock enforcement.",
+          "required": ["awarded"],
+          "properties": {
+            "awarded": { "type": "boolean" },
+            "score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 100.0 },
+            "redline_format": {
+              "type": ["string", "null"],
+              "description": "e.g., ooxml_track_changes, formula_xlsx, pdf_annotation"
+            },
+            "fact_lock_violation_rate": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+            "evidence_ref": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        },
+        "cryptographic_audit_airgap": {
+          "type": "object",
+          "description": "E6 (GB/T 39786-2021 密评 · GB/T 22239-2019 等保 2.0 · 《密码法》 · 国务院令第790号 · 证监会令第218号 · ISO/IEC 42001:2023): Dual-fingerprint receipt binding (utrustbench.receipt.v1.0), SHA-256 tamper-evident audit chain, and air-gapped private / domestic compute deployment.",
+          "required": ["awarded"],
+          "properties": {
+            "awarded": { "type": "boolean" },
+            "score": { "type": ["number", "null"], "minimum": 0.0, "maximum": 100.0 },
+            "receipt_version": { "type": ["string", "null"] },
+            "binding_verified": { "type": ["boolean", "null"] },
+            "receipt_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+            "audit_chain_verified": { "type": ["boolean", "null"] },
+            "zero_egress_verified": { "type": ["boolean", "null"] },
+            "deployment_mode": {
+              "type": ["string", "null"],
+              "description": "e.g., air_gapped_on_prem, domestic_compute_airgap, private_vpc_zero_egress"
+            },
+            "evidence_ref": { "type": ["string", "null"] }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
